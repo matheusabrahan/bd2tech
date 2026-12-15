@@ -1,7 +1,8 @@
-# Publica o site no Cloudflare Pages (projeto "bd2tech").
+# Publica o site no Cloudflare Pages (projeto "bd2tech-site", conta Cloudflare que serve bd2tech.com.br).
 # - push no main  -> produção (bd2tech.com.br)
-# - pull request  -> prévia em <branch>.bd2tech.pages.dev (link comentado no PR)
-# Precisa dos secrets do repositório: CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID.
+# - pull request  -> prévia em <branch>.bd2tech-site.pages.dev (link comentado no PR)
+# Precisa dos secrets do repositório: CLOUDFLARE_API_TOKEN (Pages: Edit) e CLOUDFLARE_ACCOUNT_ID,
+# ambos da conta Cloudflare dona do projeto "bd2tech-site" (não da conta do projeto antigo "bd2tech").
 name: Deploy Cloudflare Pages
 
 on:
@@ -57,7 +58,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: ${{ runner.temp }}/site
           command: >-
-            pages deploy . --project-name=bd2tech
+            pages deploy . --project-name=bd2tech-site
             --branch=${{ github.head_ref || github.ref_name }}
             --commit-hash=${{ github.event.pull_request.head.sha || github.sha }}
             --commit-dirty=true
